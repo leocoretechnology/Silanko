@@ -3,6 +3,8 @@
 PWA offline-first untuk mencatat BBM bersubsidi, pembelian ikan, perbekalan, dan olahan di SPBU Nelayan Kokonao.
 Prototipe penelitian (MVP) Kelompok 2, Mini Tesis MTI, SIMT ITS. **Data contoh = DATA DUMMY.**
 
+**Akses aplikasi:** https://silanko.leocore.id/ (login: https://silanko.leocore.id/masuk)
+
 Teknologi: React + Vite + TypeScript, Tailwind CSS, React Router, vite-plugin-pwa, Dexie, Recharts, TanStack Table,
 React Hook Form + Zod, Supabase (PostgreSQL, Auth, RLS, Storage, Edge Functions).
 
@@ -129,10 +131,13 @@ Teks spesifikasi yang diterima kehilangan beberapa karakter (`/ < > |`). Pembaca
 Keputusan lain:
 
 **Login dan akun**
-- Tambahan di luar spesifikasi awal: nelayan bisa masuk dengan memindai **Kartu Masuk** (QR berisi kode acak 256 bit)
-  tanpa username dan PIN, agar mudah bagi pengguna yang tidak terbiasa dengan teknologi. Pemegang kartu bisa melihat
-  data nelayan itu (hanya lihat). Fasilitator (kampung dampingan) dan super admin bisa mencetak ulang, membatalkan,
-  dan mengatur PIN. Membatalkan kartu tidak mengeluarkan HP yang sudah masuk; untuk itu nonaktifkan akunnya.
+- Tambahan di luar spesifikasi awal: **satu QR di kartu nelayan** untuk dua keperluan. Dipindai petugas SPBU, aplikasi
+  hanya mengambil kode nelayan (bisa offline). Dipindai kamera HP, nelayan masuk tanpa username dan PIN (QR memuat kode
+  acak 256 bit), agar mudah bagi pengguna yang tidak terbiasa dengan teknologi.
+  **Risiko:** siapa pun yang memegang atau memotret kartu bisa melihat data nelayan itu (hanya lihat).
+  Fasilitator (kampung dampingan) dan super admin bisa mencetak ulang, membatalkan, dan mengatur PIN; mencetak butuh
+  internet. Membatalkan kartu mematikan login lewat kartu, tetapi kode nelayannya tetap terbaca petugas, dan HP yang
+  sudah masuk tidak otomatis keluar (nonaktifkan akunnya).
 - Password Auth untuk akun PIN = HMAC(username:PIN, `pin_pepper`), dihitung di server. Dengan begitu penguncian
   5×/15 menit tidak bisa dilewati dengan memanggil endpoint Auth langsung. Konsekuensinya orang lain yang tahu
   username dapat sengaja mengunci akun itu selama 15 menit.

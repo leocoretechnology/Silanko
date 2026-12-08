@@ -1,4 +1,4 @@
-// Halaman tujuan QR Kartu Masuk: /kartu#<kode>
+// Halaman tujuan QR kartu nelayan: /kartu?n=<kode nelayan>#<kode rahasia>
 import { useEffect, useRef, useState } from 'react'
 import { Link, Navigate } from 'react-router-dom'
 import { Merek } from '../../components/Layout'
@@ -9,7 +9,7 @@ import { tokenDariKartu } from './tokenKartu'
 export default function MasukKartu() {
   const { profil, masukKartu } = useAuth()
   const [token] = useState(() => tokenDariKartu(window.location.href))
-  const [galat, setGalat] = useState(token ? '' : 'Kartu tidak terbaca. Pindai ulang Kartu Masuk Anda.')
+  const [galat, setGalat] = useState(token ? '' : 'Kartu tidak terbaca. Pindai ulang kartu nelayan Anda.')
   const [selesai, setSelesai] = useState(false)
   const sudah = useRef(false)
   // Akun petugas/admin di perangkat ini tidak boleh diganti diam-diam

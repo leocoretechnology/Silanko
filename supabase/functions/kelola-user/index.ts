@@ -1,6 +1,6 @@
 // Buat akun, aktif/nonaktif, reset PIN/password.
 // super_admin: semua akun. pengelola_spbu: hanya petugas di SPBU-nya.
-// Akses nelayan (kartu masuk, PIN): super_admin, atau fasilitator untuk nelayan di kampungnya.
+// Akses nelayan (kartu, PIN): super_admin, atau fasilitator untuk nelayan di kampungnya.
 import { admin, anon, balas, cors } from '../_shared/http.ts'
 
 const ROLE = ['super_admin', 'admin_dinas', 'pengelola_spbu', 'petugas_spbu', 'fasilitator', 'nelayan']
@@ -29,7 +29,7 @@ async function aksesNelayan(db: ReturnType<typeof admin>, pengelola: string, b: 
   if (n.user_id && !n.aktif) throw new Tolak('Akun nelayan ini dinonaktifkan. Hubungi super admin.', 403)
 
   const pin = b.aksi === 'pin_nelayan' ? String(b.rahasia ?? '') : null
-  if (pin !== null && !/^d{6}$/.test(pin)) throw new Tolak('PIN harus 6 digit.')
+  if (pin !== null && !/^\d{6}$/.test(pin)) throw new Tolak('PIN harus 6 digit.')
 
   const username: string = n.username ?? String(n.kode_nelayan).toLowerCase()
   let userId: string | null = n.user_id

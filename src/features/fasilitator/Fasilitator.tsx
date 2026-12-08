@@ -11,7 +11,6 @@ import { ok, supabase } from '../../lib/supabase'
 import { ISIAN_KAPAL } from '../dinas/Dinas'
 import { FormRencana } from '../rencana/FormRencana'
 import { Ringkasan } from '../saya/Ringkasan'
-import { cetakKartu } from './kartu'
 import { Modal } from '../../components/Dialog'
 import { AksesNelayan } from '../nelayan/AksesNelayan'
 
@@ -111,9 +110,10 @@ function FormNelayan() {
       {n?.kode_nelayan && (
         <Kartu judul={`${n.kode_nelayan} · ${n.nama}`} aksi={<Lencana status={n.status_verifikasi} />}>
           {n.catatan_verifikasi && <Pesan>Catatan dinas: {n.catatan_verifikasi}</Pesan>}
-          <button className="btn-garis w-full" onClick={() => void aksi.jalankan(() => cetakKartu({ ...(n as any), kampung: kampungNama }))}>Cetak kartu nelayan (PDF)</button>
+          <p className="text-sm text-slate-600">Kampung {kampungNama}</p>
         </Kartu>
       )}
+      {n?.kode_nelayan && <AksesNelayan nelayanId={id!} nama={n.nama} />}
       <Kartu judul={baru ? 'Nelayan baru' : 'Data nelayan'}>
         <FormIsian key={id} isian={isian} awal={n ? { ...n, nik: '' } : undefined} simpan={simpan} />
       </Kartu>
@@ -132,7 +132,6 @@ function FormNelayan() {
           ))}
         </Kartu>
       )}
-      {n?.kode_nelayan && <AksesNelayan nelayanId={id!} nama={n.nama} />}
       {n?.kode_nelayan && <RingkasanOnline nelayanId={id!} />}
     </div>
   )

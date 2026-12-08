@@ -60,11 +60,11 @@ export default function Masuk() {
             const token = tokenDariKartu(t)
             setPindai(false)
             if (token) nav('/kartu#' + token)
-            else setGalat('Itu bukan Kartu Masuk. Gunakan kartu bertuliskan “KARTU MASUK”.')
+            else setGalat('Kartu ini tidak bisa dipakai untuk masuk. Minta fasilitator mencetak kartu nelayan baru.')
           }} />
         ) : (
           <button type="button" className="btn min-h-14 w-full bg-linear-to-r from-teal-600 to-emerald-700 text-base text-white shadow-lg" onClick={() => { setGalat(''); setPindai(true) }}>
-            <QrCode className="size-6" aria-hidden />Nelayan: pindai Kartu Masuk
+            <QrCode className="size-6" aria-hidden />Nelayan: pindai kartu Anda
           </button>
         )}
         <p className="text-center text-xs font-semibold tracking-wide text-slate-400 uppercase">atau masuk dengan</p>

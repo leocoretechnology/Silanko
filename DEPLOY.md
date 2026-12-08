@@ -5,7 +5,7 @@
 | Bagian | Berjalan di | Keadaan |
 |---|---|---|
 | Database, Auth, Storage, Edge Functions | Supabase cloud | Sudah terpasang |
-| Aplikasi web (hasil `npm run build`) | Server / hosting Anda | **Ini yang di-deploy** |
+| Aplikasi web (hasil `npm run build`) | Server / hosting Anda | **Ini yang di-deploy**: https://silanko.leocore.id/ |
 
 Aplikasi web hanya berkas statis (HTML, JS, CSS). Server **tidak perlu** Node.js, PHP, atau database.
 
@@ -161,7 +161,7 @@ npx supabase secrets set ALLOWED_ORIGIN=https://silanko.domainanda.id
 
 ## 5. Periksa setelah deploy
 
-> **Cetak Kartu Masuk nelayan hanya setelah domain aktif.** Alamat aplikasi tertanam di QR; kartu yang dicetak
+> **Cetak kartu nelayan hanya setelah domain aktif.** Alamat aplikasi tertanam di QR; kartu yang dicetak
 > dari `localhost` atau domain lama tidak bisa dibuka.
 
 - [ ] Halaman depan terbuka lewat `https://`.
@@ -169,7 +169,7 @@ npx supabase secrets set ALLOWED_ORIGIN=https://silanko.domainanda.id
 - [ ] Login email (super admin) berhasil.
 - [ ] Login Username + PIN (petugas) berhasil.
 - [ ] Super admin bisa membuat satu akun baru.
-- [ ] Cetak satu Kartu Masuk, pindai dengan kamera HP, dan pastikan langsung masuk ke halaman nelayan.
+- [ ] Cetak satu kartu nelayan, pindai dengan kamera HP (harus masuk ke halaman nelayan), lalu pindai dari menu petugas.
 - [ ] Di HP Android (Chrome): menu → **Install aplikasi / Tambahkan ke layar utama**.
 - [ ] Login petugas, tunggu "Data master diperbarui", aktifkan mode pesawat, tutup lalu buka lagi aplikasinya,
       catat transaksi, matikan mode pesawat, dan pastikan Riwayat menjadi "Tersinkron" tanpa dobel.

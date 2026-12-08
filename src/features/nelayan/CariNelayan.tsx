@@ -7,6 +7,7 @@ import { useSync } from '../../lib/sync'
 import { liter, rp } from '../../lib/format'
 import { sisaKuota } from '../bbm/kuota'
 import { PindaiQR } from '../../components/PindaiQR'
+import { kodeDariQR } from '../auth/tokenKartu'
 
 const inisial = (nama: string) => nama.split(/\s+/).slice(0, 2).map((x) => x[0]).join('').toUpperCase()
 
@@ -74,10 +75,11 @@ export function CariNelayan({ nilai, pilih }: { nilai: string; pilih: (id: strin
 
   if (pindai)
     return <PindaiQR tutup={() => setPindai(false)} hasil={(t) => {
-      const cocok = master.nelayan.find((x) => x.kode_nelayan === t.trim())
+      const kode = kodeDariQR(t)
+      const cocok = master.nelayan.find((x) => x.kode_nelayan === kode)
       setPindai(false)
       if (cocok) pilih(cocok.id)
-      else setQ(t.trim())
+      else setQ(kode)
     }} />
 
   return (
