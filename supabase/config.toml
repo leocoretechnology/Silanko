@@ -1,0 +1,22 @@
+project_id = "silanko"
+
+[auth]
+# Akun hanya dibuat admin lewat Edge Function kelola-user
+enable_signup = false
+minimum_password_length = 8
+
+[auth.email]
+enabled = true
+enable_confirmations = false
+
+# login-pin dipanggil sebelum pengguna punya sesi
+[functions.login-pin]
+verify_jwt = false
+
+# kelola-user memeriksa token dan role sendiri
+[functions.kelola-user]
+verify_jwt = false
+
+# masuk-kartu dipanggil sebelum pengguna punya sesi
+[functions.masuk-kartu]
+verify_jwt = false

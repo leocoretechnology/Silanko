@@ -1,0 +1,21 @@
+/** Kalimat pendek di bawah judul halaman dashboard, menurut alamat */
+export const DESKRIPSI: Record<string, string> = {
+  '/admin': 'Kelola akun, peran, dan akses pengguna.',
+  '/admin/wilayah': 'Daftar kampung dan SPBU.',
+  '/admin/audit': 'Jejak perubahan data: siapa, kapan, dan apa.',
+  '/admin/dummy': 'Buat atau bersihkan data contoh.',
+  '/dinas': 'Ringkasan nelayan, surat rekomendasi, dan penyaluran BBM.',
+  '/dinas/nelayan': 'Data nelayan, kapal, dan status verifikasi.',
+  '/dinas/surat': 'Surat rekomendasi beserta alokasi dan pemakaiannya.',
+  '/dinas/temuan': 'Data yang perlu diperiksa.',
+  '/dinas/impor': 'Masukkan data surat dari berkas Excel.',
+  '/dinas/transaksi': 'Riwayat penyaluran BBM.',
+  '/spbu': 'Stok, penyaluran, dan pembelian ikan bulan ini.',
+  '/spbu/override': 'Transaksi yang menunggu keputusan pengelola.',
+  '/spbu/transaksi': 'Riwayat transaksi SPBU.',
+  '/spbu/stok': 'Penerimaan BBM, produksi, dan penjualan olahan.',
+  '/spbu/master': 'Harga, barang, dan produk olahan.',
+  '/spbu/petugas': 'Akun petugas SPBU.',
+  '/spbu/bon': 'Saldo dan rincian bon nelayan.',
+  '/spbu/laporan': 'Unduh laporan menurut rentang tanggal.',
+}
