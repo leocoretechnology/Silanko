@@ -1,7 +1,7 @@
 // Super admin boleh membuka semua area, jadi sidebar-nya tetap sama di /admin, /dinas, dan /spbu.
 // /spbu/petugas tidak dimasukkan: akun petugas dibuat lewat menu Pengguna (perlu memilih SPBU).
 import {
-  ArrowLeftRight, BookText, Boxes, FileDown, FileText, FlaskConical, Fuel, LayoutDashboard, Map, ScrollText,
+  ArrowLeftRight, BookText, Boxes, ClipboardList, FileDown, FileText, FlaskConical, Fuel, LayoutDashboard, Map, ScrollText,
   ShieldAlert, SlidersHorizontal, TriangleAlert, Upload, Users,
 } from 'lucide-react'
 import type { Menu } from './Layout'
@@ -10,6 +10,7 @@ export const MENU_SUPER: Menu[] = [
   { grup: 'Admin', ke: '/admin', label: 'Pengguna', ikon: Users },
   { grup: 'Admin', ke: '/admin/wilayah', label: 'Kampung & SPBU', ikon: Map },
   { grup: 'Admin', ke: '/admin/audit', label: 'Audit', ikon: ScrollText },
+  { grup: 'Admin', ke: '/admin/kuesioner', label: 'Kuesioner', ikon: ClipboardList },
   { grup: 'Admin', ke: '/admin/dummy', label: 'Data dummy', ikon: FlaskConical },
   { grup: 'Dinas', ke: '/dinas', label: 'Dashboard Dinas', ikon: LayoutDashboard },
   { grup: 'Dinas', ke: '/dinas/nelayan', label: 'Nelayan & Kapal', ikon: Users },

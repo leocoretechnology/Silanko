@@ -1,4 +1,4 @@
-import { FlaskConical, Map as IkonPeta, ScrollText, Users } from 'lucide-react'
+import { ClipboardList, FlaskConical, Map as IkonPeta, ScrollText, Users } from 'lucide-react'
 import { useState } from 'react'
 import { Route, Routes } from 'react-router-dom'
 import { Layout } from '../../components/Layout'
@@ -9,6 +9,7 @@ import { ok, supabase } from '../../lib/supabase'
 import { waktu } from '../../lib/format'
 import { awalHariISO, tambahHari, tglWIT } from '../../lib/tanggal'
 import { Pengguna } from './Pengguna'
+import { KuesionerAdmin } from './KuesionerAdmin'
 import { konfirmasi, Modal } from '../../components/Dialog'
 
 function Wilayah() {
@@ -105,10 +106,11 @@ function Dummy() {
 export default function Admin() {
   return (
     <Routes>
-      <Route element={<Layout menu={[{ ke: '/admin', label: 'Pengguna', ikon: Users }, { ke: '/admin/wilayah', label: 'Kampung & SPBU', ikon: IkonPeta }, { ke: '/admin/audit', label: 'Audit', ikon: ScrollText }, { ke: '/admin/dummy', label: 'Data dummy', ikon: FlaskConical }]} />}>
+      <Route element={<Layout menu={[{ ke: '/admin', label: 'Pengguna', ikon: Users }, { ke: '/admin/wilayah', label: 'Kampung & SPBU', ikon: IkonPeta }, { ke: '/admin/audit', label: 'Audit', ikon: ScrollText }, { ke: '/admin/kuesioner', label: 'Kuesioner', ikon: ClipboardList }, { ke: '/admin/dummy', label: 'Data dummy', ikon: FlaskConical }]} />}>
         <Route index element={<Pengguna />} />
         <Route path="wilayah" element={<Wilayah />} />
         <Route path="audit" element={<Audit />} />
+        <Route path="kuesioner" element={<KuesionerAdmin />} />
         <Route path="dummy" element={<Dummy />} />
       </Route>
     </Routes>

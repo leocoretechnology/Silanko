@@ -7,6 +7,7 @@ import { Kartu, Keadaan, Pesan, useData } from '../../components/ui'
 import { ok, supabase } from '../../lib/supabase'
 import { angka, bulan } from '../../lib/format'
 import { Grafik } from '../dashboard/Grafik'
+import Kuesioner from './Kuesioner'
 
 function Kerangka() {
   const link = ({ isActive }: { isActive: boolean }) =>
@@ -16,10 +17,11 @@ function Kerangka() {
       <header>
         <div className="laut flex flex-wrap items-center justify-between gap-2 px-4 py-3 text-white">
           <Merek terang />
-          <nav className="flex gap-1">
+          <nav className="flex flex-wrap gap-1">
             <NavLink to="/" end className={link}>Beranda</NavLink>
             <NavLink to="/statistik" className={link}>Statistik</NavLink>
             <NavLink to="/alur" className={link}>Alur</NavLink>
+            <NavLink to="/kuesioner" className={link}>Kuesioner</NavLink>
             <Link to="/masuk" className="btn bg-amber-300 text-navy">Masuk</Link>
           </nav>
         </div>
@@ -133,6 +135,7 @@ export default function Publik() {
         <Route index element={<Beranda />} />
         <Route path="statistik" element={<Statistik />} />
         <Route path="alur" element={<Alur />} />
+        <Route path="kuesioner" element={<Kuesioner />} />
       </Route>
     </Routes>
   )
